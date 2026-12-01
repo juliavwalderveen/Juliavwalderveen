@@ -84,15 +84,12 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;t
 figcaption{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
 
-/* Afbeeldingen en fotogalerij: foto's behouden hun eigen vorm */
-.fig img{display:block;width:100%;height:auto;border-radius:6px}
+/* Afbeeldingen en fotogalerij */
 .gallery{max-width:42rem;padding-top:3.5rem;padding-bottom:2rem}
 .back{max-width:42rem;margin:0 auto;padding:0 1.5rem 4rem}
 
-/* Blauwe rand en vierkante uitsnede voor afbeeldingen */
-.fig-small{max-width:22rem}
-.shot-square{display:block;aspect-ratio:1/1}
-.fig .shot-square img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+/* Formaten voor figuren */
+.fig-small{max-width:34rem}
 .fig-medium{max-width:28rem}
 
 /* Blobs als nummers bij de kopjes van de projectpagina */
@@ -123,56 +120,91 @@ figcaption{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
 .shot{position:relative}
 .project .shot img{position:absolute;inset:1rem;width:calc(100% - 2rem);height:calc(100% - 2rem);object-fit:cover;border-radius:3px}
 
-/* Galerijraster: gelijke blauwe rand en strakke kaarten */
-/* Galerijraster: gelijke blauwe rand, strakke kaarten en gecentreerde 3e kaart */
-.gallery-grid {
+/* Galerijraster */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}
+.gallery-grid figure{margin:0}
+.gallery-grid .full{grid-column:1/-1}
+.gallery-grid .center-card{grid-column:1/-1;justify-self:center;width:calc(50% - .75rem)}
+
+/* Gelijke stroke strak om de afbeelding zelf, zonder afsnijden */
+.case .shot-frame,
+.gallery-grid .shot-frame,
+.fig .shot-frame,
+.fig .shot-square{
+  display:block;
+  width:auto;
+  height:auto;
+  aspect-ratio:auto;
+  padding:0;
+  background:none;
+  overflow:visible;
+}
+
+.case .shot-frame img,
+.gallery-grid .shot-frame img,
+.fig .shot-frame img,
+.fig .shot-square img,
+.fig img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:initial;
+  border:10px solid var(--note);
+  border-radius:8px;
+}
+
+@media(max-width:560px){
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-grid .center-card{width:100%}
+}
+
+/* Illustratie rechts in de hero */
+.hero-split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2.5rem;
   align-items: start;
 }
 
-.gallery-grid figure {
-  margin: 0;
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  margin-top: -1rem;
 }
 
-.gallery-grid .full {
-  grid-column: 1 / -1;
-}
-
-.gallery-grid .center-card {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc(50% - 0.75rem);
-}
-
-.gallery-grid .shot,
-.gallery-grid .shot-frame {
+.hero-visual img {
   display: block;
   width: 100%;
+  max-width: 19rem;
   height: auto;
-  aspect-ratio: 3 / 2;
-  padding: 0.875rem;
-  background: var(--note);
-  border-radius: 6px;
-  overflow: hidden;
+  border: 0;
+  background: none;
+  box-shadow: none;
 }
 
-.gallery-grid .shot img,
-.gallery-grid .shot-frame img {
+@media (max-width: 720px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero-visual {
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+
+  .hero-visual img {
+    max-width: 13.5rem;
+  }
+}
+
+.hero-visual img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 3px;
-}
-
-@media (max-width: 560px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid .center-card {
-    width: 100%;
-  }
+  max-width: 19rem;
+  height: auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  filter: hue-rotate(-70deg) saturate(90%) contrast(130%);
 }
