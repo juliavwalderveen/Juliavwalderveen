@@ -61,6 +61,7 @@ blockquote{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--note);font-size
 @media(max-width:720px){.note:nth-child(even){margin-top:0}}
 @media(prefers-reduced-motion:reduce){.note{transition:none}}
 .hero p.status{margin-top:1.5rem;color:var(--ink);border-left:4px solid var(--orange);padding-left:1rem}
+
 /* Tools en skills */
 .about h3{font-size:1.25rem;margin:2rem 0 .85rem}
 .bullets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.7rem 1.5rem}
@@ -69,6 +70,7 @@ blockquote{margin:1.5rem 0;padding:1rem 1.25rem;background:var(--note);font-size
 .bullets li:nth-child(even)::before{border-radius:40% 60% 45% 55% / 55% 40% 60% 45%;transform:rotate(10deg)}
 .bullets li:nth-child(3n+2)::before{background:var(--accent)}
 .bullets li:nth-child(3n)::before{background:var(--note);box-shadow:inset 0 0 0 1.5px var(--brown)}
+
 /* Toegankelijkheid en structuur */
 .skip{position:absolute;left:1rem;top:-4rem;z-index:10;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:6px;font-family:'Bricolage Grotesque',system-ui,sans-serif}
 .skip:focus{top:1rem}
@@ -81,20 +83,18 @@ header a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;t
 .fig .shot{margin:0}
 figcaption{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
+
 /* Afbeeldingen en fotogalerij: foto's behouden hun eigen vorm */
 .fig img{display:block;width:100%;height:auto;border-radius:6px}
 .gallery{max-width:42rem;padding-top:3.5rem;padding-bottom:2rem}
-.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;align-items:start}
-.gallery-grid figure{margin:0}
-.gallery-grid .full{grid-column:1/-1}
-.gallery-grid img{display:block;width:100%;height:auto;border-radius:6px}
 .back{max-width:42rem;margin:0 auto;padding:0 1.5rem 4rem}
+
 /* Blauwe rand en vierkante uitsnede voor afbeeldingen */
 .fig-small{max-width:22rem}
 .shot-square{display:block;aspect-ratio:1/1}
 .fig .shot-square img{width:100%;height:100%;object-fit:cover;border-radius:3px}
-.shot-frame{display:block;aspect-ratio:auto}
 .fig-medium{max-width:28rem}
+
 /* Blobs als nummers bij de kopjes van de projectpagina */
 .case{counter-reset:sectie}
 .case h2{counter-increment:sectie;display:flex;align-items:center;gap:1rem}
@@ -102,6 +102,7 @@ figcaption{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
 .case h2:nth-of-type(4n+2)::before{background:var(--note);color:var(--ink);border-radius:58% 42% 46% 54% / 46% 56% 44% 54%;transform:rotate(5deg)}
 .case h2:nth-of-type(4n+3)::before{background:var(--orange);color:var(--ink);border-radius:46% 54% 60% 40% / 56% 42% 58% 44%;transform:rotate(-4deg)}
 .case h2:nth-of-type(4n+4)::before{background:var(--brown);color:var(--bg);border-radius:55% 45% 42% 58% / 44% 55% 45% 56%;transform:rotate(7deg)}
+
 /* Interactieve blobs bij de kopjes */
 .case h2{width:fit-content;max-width:100%}
 .case h2::before{transition:border-radius .8s ease,transform .8s ease}
@@ -110,15 +111,68 @@ figcaption{margin-top:.5rem;font-size:.95rem;color:var(--muted)}
 .case h2:nth-of-type(4n+3):hover::before{transform:rotate(0) scale(1.12);border-radius:58% 42% 44% 56% / 44% 58% 42% 56%}
 .case h2:nth-of-type(4n+4):hover::before{transform:rotate(0) scale(1.12);border-radius:42% 58% 56% 44% / 56% 44% 56% 44%}
 @media(prefers-reduced-motion:reduce){.case h2::before{transition:none}}
-/* Gelijke blauwe rand rondom de foto, en galerij als raster */
-.shot-frame img{border-radius:3px}
-@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}}
+
 /* Bedrijfsnaam op projectkaart en stageopdrachten */
 .company{margin:0 0 .35rem;font:700 .85rem 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .project .company{margin:0 0 .35rem}
 .case .meta{margin:0 0 1rem;font:400 1rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--muted)}
 .case dl.opdracht{margin-bottom:1.5rem}
 .case dl.opdracht dd{font-weight:400}
+
 /* Afbeeldingen op projectkaarten: vaste verhouding, overal gelijke blauwe rand */
 .shot{position:relative}
 .project .shot img{position:absolute;inset:1rem;width:calc(100% - 2rem);height:calc(100% - 2rem);object-fit:cover;border-radius:3px}
+
+/* Galerijraster: gelijke blauwe rand en strakke kaarten */
+/* Galerijraster: gelijke blauwe rand, strakke kaarten en gecentreerde 3e kaart */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.gallery-grid figure {
+  margin: 0;
+}
+
+.gallery-grid .full {
+  grid-column: 1 / -1;
+}
+
+.gallery-grid .center-card {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 0.75rem);
+}
+
+.gallery-grid .shot,
+.gallery-grid .shot-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  padding: 0.875rem;
+  background: var(--note);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.gallery-grid .shot img,
+.gallery-grid .shot-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+@media (max-width: 560px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid .center-card {
+    width: 100%;
+  }
+}
