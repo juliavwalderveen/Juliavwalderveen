@@ -3,68 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Jouw naam] – UX-designer</title>
-<meta name="description" content="Portfolio van [Jouw naam], UX-designer. Case studies over onderzoek, ontwerp en resultaat.">
+<title>Julia van Walderveen – UX-designer</title>
+<meta name="description" content="Portfolio van Julia van Walderveen, UX-designer. Case studies over onderzoek, ontwerp en resultaat.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#inhoud">Ga naar inhoud</a>
 <header><div class="wrap">
-  <a class="logo" href="index.html">[Jouw naam]</a>
-  <nav><a href="projecten.html">Projecten</a><a href="index.html#werkwijze">Werkwijze</a><a href="index.html#over-mij">Over mij</a><a href="index.html#contact">Contact</a></nav>
+  <a class="logo" href="index.html">Julia van Walderveen</a>
+  <nav aria-label="Hoofdmenu"><a href="projecten.html">Projecten</a><a href="index.html#werkwijze">Werkwijze</a><a href="index.html#over-mij">Over mij</a><a href="index.html#contact">Contact</a></nav>
 </div></header>
-<main>
+<main id="inhoud">
 <div class="wrap">
   <div class="hero">
     <h1>Ik ontwerp producten die mensen zonder uitleg snappen.</h1>
-    <p>Ik ben [Jouw naam], UX-designer met focus op [bijv. onderzoek en interactieontwerp voor web en mobiel]. Hieronder vind je drie case studies, van eerste interview tot meetbaar resultaat.</p>
+    <p>Ik ben Julia, CMD-student met interesse in UX, interactie en alles wat komt kijken bij het maken van digitale ervaringen. Ik houd van nieuwe dingen ontdekken, mijn ideeën uitwerken en een goede kop koffie (of twee) is daarbij altijd welkom.</p>
+    <p class="status"><strong>Ik ben op zoek naar een afstudeeropdracht.</strong> een afstudeeropdracht binnen UX/UI of interaction design, waarin ik kan werken aan mensgerichte digitale of interactieve concepten vanaf februari. <a href="#contact">Neem contact op</a></p>
   </div>
 
   <section id="werk">
     <h2>Uitgelicht</h2>
-    <a class="project" href="project-1.html">
-      <div class="shot"><!-- Vervang door: <img src="images/project-1.jpg" alt="Beschrijving"> -->Afbeelding project 1</div>
+    <article class="project">
+      <div class="shot"><img src="C:\Users\julia\OneDrive\Documenten\hva\jaar 3\Urban interaction design\project\visual.jpeg" alt="Expositie"></div>
       <div>
-        <h3>[Projectnaam 1]</h3>
-        <p>[Eén zin: welk probleem loste je op, voor wie?]</p>
-        <dl><dt>Rol</dt><dd>[Rol]</dd><dt>Duur</dt><dd>[Duur]</dd><dt>Resultaat</dt><dd>[Resultaat]</dd></dl>
+        <h2><a href="project-1.html">Green Pockets</a></h2>
+        <p>Het gebrek aan groen en rust in de stedelijke omgeving van de Zuidas</p>
+        <dl><dt>Rol</dt><dd>Conceptontwikkeling, interactieve uitwerking</dd><dt>Duur</dt><dd>10 weken</dd><dt>Resultaat</dt><dd>Ruimtelijke lichtinstallatie</dd></dl>
       </div>
-    </a>
-    <a class="project" href="project-2.html">
-      <div class="shot">Afbeelding project 2</div>
+    </article>
+    <article class="project">
+      <div class="shot"><img src="C:\Users\julia\OneDrive\Afbeeldingen\Schermopnamen\hi-fi.png" alt="Hi-fi prototype"></div>
       <div>
-        <h3>[Projectnaam 2]</h3>
-        <p>[Eén zin: welk probleem loste je op, voor wie?]</p>
-        <dl><dt>Rol</dt><dd>[Rol]</dd><dt>Duur</dt><dd>[Duur]</dd><dt>Resultaat</dt><dd>[Resultaat]</dd></dl>
+        <h2><a href="project-2.html">Workforest</a></h2>
+        <p>De afnemende sociale verbinding door thuiswerken</p>
+        <dl><dt>Rol</dt><dd>Conceptontwikkeling, testen</dd><dt>Duur</dt><dd>10 weken</dd><dt>Resultaat</dt><dd>Interactief appconcept</dd></dl>
       </div>
-    </a>
+    </article>
     <p><a href="projecten.html">Alle projecten bekijken</a></p>
   </section>
 
   <section id="werkwijze">
     <h2>Werkwijze</h2>
-    <div class="notes">
-      <div class="note"><h3>Begrijpen</h3><p>Interviews, observaties en data om te weten wat er echt speelt.</p></div>
-      <div class="note"><h3>Definiëren</h3><p>Het probleem scherp formuleren en prioriteren met het team.</p></div>
-      <div class="note"><h3>Ontwerpen</h3><p>Schetsen, wireframes en prototypes in [Figma].</p></div>
-      <div class="note"><h3>Testen</h3><p>Gebruikerstests, bijsturen en resultaat meten.</p></div>
-    </div>
+    <ol class="notes" role="list">
+      <li class="note"><h3>Begrijpen</h3><p>Interviews, observaties en data om te weten wat er echt speelt.</p></li>
+      <li class="note"><h3>Definiëren</h3><p>Het probleem scherp formuleren en prioriteren met het team.</p></li>
+      <li class="note"><h3>Ontwerpen</h3><p>Schetsen, wireframes en prototypes in [Figma].</p></li>
+      <li class="note"><h3>Testen</h3><p>Gebruikerstests, bijsturen en resultaat meten.</p></li>
+    </ol>
   </section>
 
   <section id="over-mij" class="about">
     <div><h2>Over mij</h2></div>
     <div>
-      <p>[Twee tot drie zinnen: je achtergrond, wat je drijft en welk soort projecten je zoekt.]</p>
-      <p>[Tools en methoden: Figma, gebruikersonderzoek, prototyping, usability testing, toegankelijkheid.]</p>
+      <p>Hi! Ik ben Julia, een creatieve CMD-student met een interesse in UX, interactie en alles wat met mensen en hun gedrag te maken heeft.
+    Tijdens mijn studie aan de HvA heb ik me verdiept in Behaviour Design en Urban Interaction Design. Twee minoren die mijn blik op ontwerpen flink hebben verbreed. Ik vind het interessant om te ontdekken hoe mensen iets ervaren en hoe je die inzichten kunt vertalen naar slimme, gebruiksvriendelijke en soms nét even andere oplossingen.
+    Ik houd ervan om ideeën te bedenken, te experimenteren en samen met anderen tot mooie concepten te komen. Van digitale producten tot interactieve ervaringen in de openbare ruimte, ik vind het leuk om verschillende kanten van design te ontdekken.
+    En buiten het ontwerpen? Grote kans dat je me achter een kop koffie vindt. Door mijn side-job als barista heb ik inmiddels aardig wat ervaring met koffie, en blijft goede latte art in een flat white toch een van mijn favoriete ontwerpen.</p>
+      <h3>Tools</h3>
+      <ul class="bullets" role="list">
+        <li>Figma</li>
+        <li>Miro</li>
+        <li>Illustrator/Photoshop</li>
+        <li>Basis Blender</li>
+        <li>Basis TouchDesigner</li>
+        <li>Basis After Effects</li>
+        <li>Basis HTML/CSS</li>
+      </ul>
+      <h3>Skills</h3>
+      <ul class="bullets" role="list">
+        <li>Gebruikersonderzoek</li>
+        <li>Interactieontwerp</li>
+        <li>Prototyping</li>
+        <li>Usability testing</li>
+        <li>Toegankelijk ontwerpen</li>
+        <li>Design systems</li>
+      </ul>
     </div>
   </section>
 
   <section id="contact">
     <h2>Laten we praten</h2>
     <p>Op zoek naar een UX-designer of wil je kennismaken?</p>
-    <p><a class="btn" href="mailto:jouw@email.nl">Mail me</a> &nbsp; <a href="https://www.linkedin.com/in/jouwprofiel">LinkedIn</a></p>
+    <p class="actions"><a class="btn" href="mailto:juliavanwalderveen@gmail.com">Mail me</a><a href="https://www.linkedin.com/in/julia-van-walderveen-588704226/">LinkedIn</a></p>
   </section>
 </div>
 </main>
-<footer><div class="wrap">© 2026 [Jouw naam]</div></footer>
+<footer><div class="wrap">© 2026 Julia van Walderveen</div></footer>
 </body>
 </html>
